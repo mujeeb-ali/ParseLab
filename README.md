@@ -1,8 +1,27 @@
+<img src=".github/readme-banner.svg" width="100%" alt="ParseLab · Python, React, FastAPI">
+
 # ParseLab · Compiler front end
 
 [Deployment edition](https://github.com/mujeeb-ali/ParseLabonVercell) · [Project guide](PROJECT_GUIDE.md)
 
 ParseLab is an interactive compiler front-end laboratory. Its Python engine computes lexer results, Thompson NFAs and subset DFAs, grammar diagnostics, FIRST/FOLLOW sets, LL(1) and SLR tables, parser simulations, parse trees, and end-to-end traces. The React interface makes those results inspectable.
+
+[![Automata studio on the deployed version of ParseLab](.github/preview.svg)](https://parse-labon-vercell-bbib.vercel.app/#/overview)
+
+[Open the deployed compiler lab](https://parse-labon-vercell-bbib.vercel.app/#/overview)
+
+## How the compiler lab works
+
+The browser sends an experiment to FastAPI. The Python engine computes the result and React displays the transitions or parsing steps.
+
+```mermaid
+flowchart LR
+A[React workbench] --> B[FastAPI]
+B --> C[Automata]
+B --> D[Grammar and parsing]
+C --> E[Visual trace]
+D --> E
+```
 
 ## First experiment
 
