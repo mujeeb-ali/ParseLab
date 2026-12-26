@@ -1,6 +1,12 @@
-# ParseLab
+# ParseLab · Compiler front end
+
+[Deployment edition](https://github.com/mujeeb-ali/ParseLabonVercell) · [Project guide](PROJECT_GUIDE.md)
 
 ParseLab is an interactive compiler front-end laboratory. Its Python engine computes lexer results, Thompson NFAs and subset DFAs, grammar diagnostics, FIRST/FOLLOW sets, LL(1) and SLR tables, parser simulations, parse trees, and end-to-end traces. The React interface makes those results inspectable.
+
+## First experiment
+
+Enter `a(b|c)*` in the automata studio. Test `abcb` and `ba`. The first string starts with the required `a` and continues with allowed symbols. The second fails on the first character. Compare the highlighted transitions before and after DFA minimization.
 
 ## What it does
 
@@ -19,12 +25,20 @@ Keyboard: `Ctrl/⌘ + Enter` runs the bench, `←` / `→` step through a trace,
 
 ## Run locally
 
+
+```sh
+git clone https://github.com/mujeeb-ali/ParseLab.git
+cd ParseLab
+```
+
+Start both terminals at the repository root. For an isolated setup, create your own environment in `.venv-local`. On macOS or Linux activate it with `source .venv-local/bin/activate`. The commands below use PowerShell.
+
 Use Python 3.10 or newer and Node.js 18 or newer.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r backend\requirements.txt
+python -m venv .venv-local
+.\.venv-local\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
 uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8001
 ```
 
@@ -48,9 +62,10 @@ Both devices must be on the same local network. If Windows Firewall asks, allow 
 
 ## Tests
 
+From the repository root with the backend environment active, run the following commands.
+
 ```powershell
-pip install -r backend
-equirements-dev.txt
+python -m pip install -r backend/requirements-dev.txt
 cd backend
 python -m pytest -q
 ```
